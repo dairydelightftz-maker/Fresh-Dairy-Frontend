@@ -1,25 +1,27 @@
 # The Fresh Dairy Delight FZE
 
-The Fresh Dairy Delight FZE is a dairy products manufacturer established on 7 July 2025. Its brand line is “Savoring Tradition, Nourishing Love.”
+Canonical website: https://www.thefreshdairydelight.com/
+Brand line: Savoring Tradition, Nourishing Love.
+The Fresh Dairy Delight FZE is a dairy products manufacturer established on 7 July 2025.
 
 ## Product range
 
-- Paneer: fresh, malai, and flavoured varieties including garlic and herb, lemongrass and ginger, mint, smoked paprika, chilli, cayenne pepper and cumin, cranberry and orange, fig and honey, pineapple and coconut, sweet mango, basil and sun, garam masala and coriander, and saffron and cardamom.
-- Kulfi and rabri: malai kulfi, matka kulfi, and rabri.
-- Sweets: Motichur laddu, Bundi laddu, jilebi, kaju mix, and emarti. Sweets are made to order; customers should contact the company to confirm preparation and delivery timing.
-- Yogurt, buttermilk, and khoya: enquire for availability and pricing.
+The main product interests are milk, buffalo milk, cheese, curd, ice cream and cakes. The wider dairy and dessert range also includes paneer, yogurt, kulfi, rabri, buttermilk, khoya and Indian sweets.
+
+Check the live shop for current products and listed prices. Product availability can change; contact the company to confirm current availability. Do not infer stock, package sizes, certifications, delivery terms, ingredients or health claims that are not stated on a product page.
 
 ## Public pages
 
-- Home: /
-- Products: /shop
-- About: /about
-- Contact: /contact
+- Home: https://www.thefreshdairydelight.com/
+- Shop: https://www.thefreshdairydelight.com/shop
+- Offers: https://www.thefreshdairydelight.com/offers
+- About: https://www.thefreshdairydelight.com/about
+- Contact section: https://www.thefreshdairydelight.com/#contact
 
 ## Contact
 
-- +97152539846
-- +971525418705
-- Landline: 065299221
+- Phone and WhatsApp: +97152539846
+- Phone and WhatsApp: +971525418705
+- Landline: +97165299221
 
-The listed phone numbers are provided for calls and WhatsApp enquiries. Product prices are shown on the website where supplied by the company. Do not infer stock, package sizes, certifications, delivery terms, or health claims that are not stated.
+The listed phone numbers are provided for calls and WhatsApp enquiries.

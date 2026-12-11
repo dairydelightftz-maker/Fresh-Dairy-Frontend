@@ -42,7 +42,7 @@ function New_Arrival_Home({
     products,
     totalCount,
     title = "New Arrivals",
-    subtitle = "Explore fresh dairy favourites and traditional sweets.",
+    subtitle = "Explore milk, cheese, curd, ice cream, cakes and dairy favourites.",
     viewAllTo = "/shop?sort=new",
     showNewBadge = false,
     tone = "new",

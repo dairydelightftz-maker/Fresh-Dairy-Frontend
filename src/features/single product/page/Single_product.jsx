@@ -38,6 +38,7 @@ import ProductCouponInput from "../../coupon/components/ProductCouponInput";
 import { hasAuthSession } from "../../auth/authUtils";
 import DirhamAmount from "../../../components/DirhamAmount";
 import { getProductDetailsPath, getProductSelectionPath, slugifyProductName } from "../../../utils/productUrl";
+import { SITE_LOGO_URL, SITE_NAME, SITE_URL } from "../../../config/seo";
 
 function getDescriptionText(value) {
     if (Array.isArray(value)) return value.filter(Boolean).join("\n").trim();
@@ -129,13 +130,13 @@ function updateCanonicalUrl(value, touched, created) {
     element.setAttribute("href", value);
 }
 
-function updateProductMetadata({ title, description, url, image, imageAlt }) {
+function updateProductMetadata({ title, description, url, image, imageAlt, productSchema }) {
     if (typeof document === "undefined") return () => {};
 
     const previousTitle = document.title;
     const touched = [];
     const created = [];
-    const absoluteImage = new URL(image, window.location.origin).href;
+    const absoluteImage = new URL(image, SITE_URL).href;
 
     document.title = title;
     updateMetaContent("name", "description", description, touched, created);
@@ -150,6 +151,17 @@ function updateProductMetadata({ title, description, url, image, imageAlt }) {
     updateMetaContent("name", "twitter:image", absoluteImage, touched, created);
     updateCanonicalUrl(url, touched, created);
 
+    let structuredData = document.getElementById("fresh-dairy-product");
+    const createdStructuredData = !structuredData;
+    const previousStructuredData = structuredData?.textContent ?? null;
+    if (!structuredData) {
+        structuredData = document.createElement("script");
+        structuredData.id = "fresh-dairy-product";
+        structuredData.type = "application/ld+json";
+        document.head.appendChild(structuredData);
+    }
+    structuredData.textContent = JSON.stringify(productSchema).replace(/</g, "\\u003c");
+
     return () => {
         document.title = previousTitle;
         touched.reverse().forEach(({ element, previous }) => {
@@ -163,6 +175,11 @@ function updateProductMetadata({ title, description, url, image, imageAlt }) {
                 element.setAttribute("content", previous);
             }
         });
+        if (createdStructuredData) {
+            structuredData.remove();
+        } else {
+            structuredData.textContent = previousStructuredData;
+        }
     };
 }
 
@@ -631,32 +648,63 @@ function Single_product() {
         const selectedImage = activeImage
             || selectedVariant.images?.find((image) => image.is_primary)?.image
             || selectedVariant.images?.[0]?.image;
-        const imageUrl = selectedImage ? getImageUrl(selectedImage) : "/fresh-dairy-logo-blue.png";
+        const imageUrl = selectedImage ? getImageUrl(selectedImage) : SITE_LOGO_URL;
         const description = (descriptionText || `Discover ${productHeading} from The Fresh Dairy Delight FZE.`)
+            .replace(/<[^>]*>/g, " ")
             .replace(/\s+/g, " ")
             .slice(0, 200);
-        const url = new URL(
-            getProductSelectionPath(data, {
-                variantId: selectedVariant.id,
-                sizeId: selectedSizeVariant?.id,
-                color: selectedColor?.name,
-                storage: selectedStorageLabel,
-            }),
-            window.location.origin
-        ).href;
+        const url = new URL(getProductDetailsPath(data), SITE_URL).href;
+        const variantImages = (selectedVariant.images || [])
+            .map((entry) => entry?.image || entry?.url || entry)
+            .filter(Boolean);
+        const imageUrls = [...new Set([selectedImage, ...variantImages]
+            .filter(Boolean)
+            .map((productImage) => new URL(getImageUrl(productImage), SITE_URL).href))];
+        const price = Number(selectedCurrentPrice);
+        const stockValue = selectedVariant.price_type === "single"
+            ? selectedVariant.stock
+            : selectedSizeVariant?.stock;
+        const stock = stockValue === null || stockValue === undefined || stockValue === ""
+            ? null
+            : Number(stockValue);
+        const productSchema = {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "@id": `${url}#product`,
+            name: productHeading,
+            description,
+            image: imageUrls.length ? imageUrls : [SITE_LOGO_URL],
+            url,
+            sku: String(data.sku || data.id),
+            category: data.category?.name || data.category_name || undefined,
+            brand: data.brand?.name ? { "@type": "Brand", name: data.brand.name } : undefined,
+            offers: Number.isFinite(price) && price > 0 ? {
+                "@type": "Offer",
+                url,
+                price: price.toFixed(2),
+                priceCurrency: "AED",
+                itemCondition: "https://schema.org/NewCondition",
+                ...(Number.isFinite(stock) ? {
+                    availability: stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                } : {}),
+                seller: { "@id": `${SITE_URL}/#store` },
+            } : undefined,
+        };
 
         return updateProductMetadata({
-            title: `${productHeading} | The Fresh Dairy Delight FZE`,
+            title: `${productHeading} | ${SITE_NAME}`,
             description,
             url,
             image: imageUrl,
             imageAlt: productHeading,
+            productSchema,
         });
     }, [
         activeImage,
         data,
         descriptionText,
         productHeading,
+        selectedCurrentPrice,
         selectedColor,
         selectedSizeVariant,
         selectedStorageLabel,

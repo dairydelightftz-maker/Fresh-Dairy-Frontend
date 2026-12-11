@@ -15,6 +15,7 @@ import { FiArrowRight, FiMessageCircle } from "react-icons/fi";
 import { whatsappOrderUrl } from "./freshDairyCatalog";
 import brandLogo from "../../assets/fresh-dairy-logo-blue.png";
 import ContactUs from "../../components/Contact";
+import HomepageFaq from "./components/HomepageFaq";
 
 const asArray = (value) => {
     if (Array.isArray(value)) return value;
@@ -50,6 +51,7 @@ function HomeLoading() {
                 <div className="skeleton skeleton-text" />
                 <div className="homepage-loading-grid">{Array.from({ length: 8 }).map((_, index) => <div className="homepage-loading-card skeleton" key={index} />)}</div>
             </div>
+            <HomepageFaq />
         </main>
     );
 }
@@ -81,6 +83,7 @@ function Home() {
                 <h1>We couldn&apos;t load the home page</h1>
                 <p>{error?.response?.data?.detail || "Please try again in a moment."}</p>
                 <button type="button" onClick={() => refetch()}>Try again</button>
+                <HomepageFaq />
             </main>
         );
     }
@@ -107,7 +110,7 @@ function Home() {
                         products={newArrivalProducts}
                         totalCount={newArrivals?.count}
                         title="New Arrivals"
-                        subtitle="Fresh paneer, traditional kulfi and sweets for your table."
+                        subtitle="Milk, cheese, curd, ice cream, cakes and more for your table."
                         viewAllTo="/shop?sort=new"
                         showNewBadge
                         tone="new"
@@ -136,6 +139,7 @@ function Home() {
                 <a className="fresh-button fresh-button-primary" href={whatsappOrderUrl()} target="_blank" rel="noreferrer"><FiMessageCircle aria-hidden="true" /> Start a WhatsApp enquiry</a>
             </section>
 
+            <HomepageFaq />
             <ContactUs />
 
         </main>

@@ -9,3 +9,4 @@ Disallow: /checkout
 Disallow: /checkoutpage
 Disallow: /myorders
 Disallow: /wishlist
+Sitemap: https://www.thefreshdairydelight.com/sitemap.xml

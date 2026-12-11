@@ -95,7 +95,7 @@ function Sale() {
                     <p className="title_description">
                         {isOfferPage
                             ? "Explore our exclusive discounted products."
-                            : "Explore fresh paneer, traditional kulfi, rabri and Indian sweets."}
+                            : "Browse milk, cheese, curd, ice cream, cakes, paneer and dairy desserts."}
                     </p>
                 </div>
 
